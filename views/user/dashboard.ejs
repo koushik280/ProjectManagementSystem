@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<h2>User Dashboard</h2>
+
+<% if (projects.length === 0) { %>
+  <div class="alert alert-info">No projects assigned to you.</div>
+<% } else { %>
+  <div class="list-group">
+    <% projects.forEach(p=>{ %>
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong><%= p.name %></strong><br/>
+          Status: <%= p.status %>
+        </div>
+        <div>
+          <form method="post" action="/user/project/<%= p._id %>/status" class="d-flex">
+            <select name="status" class="form-select me-2">
+              <option value="on-going" <%= p.status==='on-going' ? 'selected' : '' %>>on-going</option>
+              <option value="Almost end" <%= p.status==='Almost end' ? 'selected' : '' %>>Almost end</option>
+              <option value="Finish Project" <%= p.status==='Finish Project' ? 'selected' : '' %>>Finish Project</option>
+            </select>
+            <button class="btn btn-primary">Update</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

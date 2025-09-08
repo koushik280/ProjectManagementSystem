@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<h3>Assign Project</h3>
+<% if (errors && errors.length) { %><div class="alert alert-danger"><%= errors.join(', ') %></div><% } %>
+<form method="post" action="/admin/assign">
+  <div class="row">
+    <div class="col-md-5">
+      <label>User</label>
+      <select name="userId" class="form-select">
+        <option value="">--select--</option>
+        <% users.forEach(u=>{ %><option value="<%= u._id %>"><%= u.email %></option><% }) %>
+      </select>
+    </div>
+    <div class="col-md-5">
+      <label>Project (unassigned)</label>
+      <select name="projectId" class="form-select">
+        <option value="">--select--</option>
+        <% projects.forEach(p=>{ %><option value="<%= p._id %>"><%= p.name %></option><% }) %>
+      </select>
+    </div>
+    <div class="col-md-2 align-self-end">
+      <button class="btn btn-primary">Assign</button>
+    </div>
+  </div>
+</form>
+<%- include('../partials/footer') %>

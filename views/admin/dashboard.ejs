@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+<h2>Admin Dashboard</h2>
+<a class="btn btn-success mb-3" href="/admin/projects/create">Create Project</a>
+<a class="btn btn-info mb-3 ms-2" href="/admin/assign">Assign Project</a>
+
+<hr>
+
+<h4>Select User to view assigned projects</h4>
+<form id="selectUserForm" method="post" action="/admin/user-projects">
+  <div class="row">
+    <div class="col-md-6">
+      <select id="userSelect" name="userId" class="form-select">
+        <option value="">-- select user --</option>
+        <% users.forEach(u=>{ %>
+          <option value="<%= u._id %>"><%= u.email %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary" type="button" id="viewBtn">View</button>
+    </div>
+  </div>
+</form>
+
+<div id="userProjects" class="mt-4"></div>
+
+<hr>
+<h4>All projects</h4>
+<table class="table">
+  <thead><tr><th>Name</th><th>Status</th><th>Assigned To</th><th>Created At</th></tr></thead>
+  <tbody>
+    <% projects.forEach(p=>{ %>
+      <tr>
+        <td><%= p.name %></td>
+        <td><%= p.status %></td>
+        <td><%= p.assignedTo ? p.assignedTo.email : 'Unassigned' %></td>
+        <td><%= p.createdAt.toLocaleString() %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<script>
+document.getElementById('viewBtn').addEventListener('click', async ()=>{
+  const sel = document.getElementById('userSelect');
+  const userId = sel.value;
+  if (!userId) { alert('select user'); return; }
+  const res = await fetch('/admin/user-projects', {
+    method:'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ userId })
+  });
+  const data = await res.json();
+  const container = document.getElementById('userProjects');
+  if (!data.ok) { container.innerHTML = '<div class="alert alert-warning">No projects</div>'; return; }
+  if (data.projects.length === 0) { container.innerHTML = '<div class="alert alert-info">No projects assigned to this user</div>'; return; }
+  let html = '<ul class="list-group">';
+  data.projects.forEach(p=>{
+    html += `<li class="list-group-item"><strong>${p.name}</strong> - ${p.status}</li>`;
+  });
+  html += '</ul>';
+  container.innerHTML = html;
+});
+</script>
+
+<%- include('../partials/footer') %>

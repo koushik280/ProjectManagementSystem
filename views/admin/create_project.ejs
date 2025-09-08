@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<h3>Create Project</h3>
+<% if (errors && errors.length) { %><div class="alert alert-danger"><%= errors.join(', ') %></div><% } %>
+<form method="post" action="/admin/projects/create">
+  <div class="mb-3">
+    <label>Name</label>
+    <input name="name" class="form-control" required />
+  </div>
+  <button class="btn btn-success">Create</button>
+</form>
+<%- include('../partials/footer') %>

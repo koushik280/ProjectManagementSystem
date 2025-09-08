@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<h2><%= type === 'admin' ? 'Admin Register' : 'User Register' %></h2>
+<% if (errors && errors.length) { %>
+  <div class="alert alert-danger"><%= errors.join(', ') %></div>
+<% } %>
+<form action="<%= type==='admin' ? '/admin/register' : '/user/register' %>" method="post">
+  <div class="mb-3">
+    <label>Email</label>
+    <input name="email" type="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Password</label>
+    <input name="password" type="password" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Confirm Password</label>
+    <input name="confirmPassword" type="password" class="form-control" required>
+  </div>
+  <button class="btn btn-primary">Register</button>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PM System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-3">
+  <div class="container">
+    <a class="navbar-brand" href="/">PM System</a>
+    <div>
+      <% if (!currentUser) { %>
+        <a class="btn btn-outline-primary me-2" href="/login">Login</a>
+        <a class="btn btn-outline-success me-2" href="/admin/register">Admin SignUp</a>
+        <a class="btn btn-outline-success" href="/user/register">User SignUp</a>
+      <% } else { %>
+        <span class="me-3">Signed in: <strong><%= currentUser.email %></strong> (<%= currentUser.utype %>)</span>
+        <a class="btn btn-danger" href="/logout">Logout</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+<div class="container">
